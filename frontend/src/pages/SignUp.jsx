@@ -28,7 +28,7 @@ const SignUp = () => {
 
     try {
       const res = await axios.post(
-        "https://expense-tracker-1pm5.onrender.com/api/auth/signup",
+        "https://expense-tracker-1pm5.onrender.com/api/auth/register",
         formData,
       );
 

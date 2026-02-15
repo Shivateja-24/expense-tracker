@@ -20,17 +20,19 @@ const Dashboard = () => {
     notes: "",
   });
 
-  // Fetch transactions
   useEffect(() => {
     if (!token) return;
 
     const fetchData = async () => {
       try {
-        const res = await axios.get("http://localhost:3000/api/transactions", {
-          headers: {
-            Authorization: `Bearer ${token}`,
+        const res = await axios.get(
+          "https://expense-tracker-1pm5.onrender.com/api/transactions",
+          {
+            headers: {
+              Authorization: `Bearer ${token}`,
+            },
           },
-        });
+        );
 
         setTransactions(res.data);
       } catch (error) {
@@ -41,7 +43,6 @@ const Dashboard = () => {
     fetchData();
   }, [token]);
 
-  // Derived values (NO state storage)
   const filteredTransactions = transactions
     .filter((t) =>
       selectedCategory === "All" ? true : t.category === selectedCategory,
@@ -68,7 +69,7 @@ const Dashboard = () => {
     try {
       if (isEditing) {
         const res = await axios.put(
-          `http://localhost:3000/api/transactions/${editId}`,
+          `https://expense-tracker-1pm5.onrender.com/api/transactions/${editId}`,
           formData,
           {
             headers: { Authorization: `Bearer ${token}` },
@@ -80,7 +81,7 @@ const Dashboard = () => {
         );
       } else {
         const res = await axios.post(
-          "http://localhost:3000/api/transactions",
+          "https://expense-tracker-1pm5.onrender.com/api/transactions",
           formData,
           {
             headers: { Authorization: `Bearer ${token}` },
@@ -98,9 +99,12 @@ const Dashboard = () => {
 
   const handleDelete = async (id) => {
     try {
-      await axios.delete(`http://localhost:3000/api/transactions/${id}`, {
-        headers: { Authorization: `Bearer ${token}` },
-      });
+      await axios.delete(
+        `https://expense-tracker-1pm5.onrender.com/api/transactions/${id}`,
+        {
+          headers: { Authorization: `Bearer ${token}` },
+        },
+      );
 
       setTransactions((prev) => prev.filter((t) => t._id !== id));
     } catch (error) {
@@ -138,7 +142,15 @@ const Dashboard = () => {
 
   return (
     <div className="p-10 bg-gray-100 min-h-screen">
-      {/* Header */}
+      <a
+        href="https://github.com/Shivateja-24/expense-tracker"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="text-sm text-blue-500"
+      >
+        Github
+      </a>
+
       <div className="flex justify-between items-center">
         <h1 className="text-2xl font-semibold">
           Total: ₹{totalExpense.toFixed(2)}
@@ -152,7 +164,6 @@ const Dashboard = () => {
         </button>
       </div>
 
-      {/* Filters */}
       <div className="flex gap-4 mt-6">
         <input
           placeholder="Search title..."
@@ -174,7 +185,6 @@ const Dashboard = () => {
         </select>
       </div>
 
-      {/* Cards */}
       <div className="grid grid-cols-3 gap-6 mt-8">
         {filteredTransactions.length === 0 ? (
           <p className="text-gray-500">No transactions found.</p>
@@ -208,7 +218,6 @@ const Dashboard = () => {
         )}
       </div>
 
-      {/* Modal */}
       {showModal && (
         <div className="fixed inset-0 bg-black bg-opacity-40 flex justify-center items-center">
           <div className="bg-white p-6 rounded-xl w-96">

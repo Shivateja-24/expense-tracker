@@ -2,7 +2,7 @@ import React from "react";
 import { useNavigate } from "react-router-dom";
 import { Navigate } from "react-router-dom";
 import { useState } from "react";
-
+import { Link } from "react-router-dom";
 import axios from "axios";
 
 const SignUp = () => {
@@ -28,7 +28,7 @@ const SignUp = () => {
 
     try {
       const res = await axios.post(
-        "http://localhost:3000/api/auth/register",
+        "https://expense-tracker-1pm5.onrender.com/api/auth/signup",
         formData,
       );
 

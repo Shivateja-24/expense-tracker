@@ -1,6 +1,6 @@
 import React from "react";
 import Navbar from "../components/Navbar";
-import { Dot } from "lucide-react";
+import { Dot, ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Navigate } from "react-router-dom";
 
@@ -37,9 +37,16 @@ const Landing = () => {
           >
             Get Started
           </Link>
-          <div className="flex items-center bg-[#113a25] mb-10 p-1 rounded-full">
+          <div className="flex items-center bg-[#113a25] mt-10 p-1 rounded-full">
             <Dot size={30} strokeWidth={5} color="#11a45a" />
-            <p className="text-[#11a45a] pr-2 text-sm font-semibold">Github</p>
+            <a
+              href="https://github.com/Shivateja-24/expense-tracker"
+              target="_blank"
+              className="text-[#11a45a] pr-2 text-sm font-semibold"
+            >
+              Github
+            </a>
+            <ArrowUpRight size={18} color="white" />
           </div>
         </div>
       </div>
